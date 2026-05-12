@@ -1,258 +1,312 @@
-# TechNova University - Student Management System
+# TechNova University - Backend API
 
-Sistem manajemen mahasiswa lengkap dengan implementasi **Python Flask Backend** dan **React TypeScript Frontend**. Mendemonstrasikan konsep OOP, algoritma pencarian/pengurutan, validasi input dengan Regex, dan File I/O.
+Flask backend untuk sistem manajemen mahasiswa dengan implementasi OOP, algoritma pencarian/pengurutan, dan validasi input.
 
-## 🏗️ Arsitektur
+## 🚀 Fitur
 
-```
-technova-university/
-├── backend/                 # Flask Python Backend
-│   ├── app/
-│   │   ├── models/         # OOP Models (Student, GraduateStudent)
-│   │   ├── routes/         # API Routes (auth, students, algorithms)
-│   │   └── utils/          # Utilities (algorithms, validation, storage)
-│   ├── instance/           # Data storage (JSON files)
-│   ├── requirements.txt
-│   └── run.py
-├── src/                    # React TypeScript Frontend
-│   ├── components/         # React Components
-│   ├── lib/               # Utilities (API client, StudentManager)
-│   └── App.tsx
-└── package.json
-```
-
-## ✨ Fitur
-
-### Backend (Flask + Python)
+- ✅ **Autentikasi Pengguna**: Login dan Signup dengan validasi
+- ✅ **Manajemen Data Mahasiswa**: CRUD lengkap
+- ✅ **Algoritma Pencarian**: Linear Search, Binary Search, Sequential Search
+- ✅ **Algoritma Pengurutan**: Bubble Sort, Selection Sort, Insertion Sort, Merge Sort, Shell Sort
+- ✅ **Validasi Input**: Regex-based validation untuk semua field
+- ✅ **File I/O**: Penyimpanan data persisten dengan JSON
+- ✅ **Analisis Kompleksitas**: Informasi time complexity untuk setiap algoritma
 - ✅ **OOP Implementation**: Class, Inheritance, Polymorphism, Encapsulation
-- ✅ **Search Algorithms**: Linear Search O(n), Binary Search O(log n), Sequential Search O(n)
-- ✅ **Sort Algorithms**: Bubble Sort O(n²), Selection Sort O(n²), Insertion Sort O(n²), Merge Sort O(n log n), Shell Sort O(n log n)
-- ✅ **Regex Validation**: Validasi input untuk NIM, Nama, GPA, Semester, Username, Password, Email
-- ✅ **File I/O**: Penyimpanan persisten dengan JSON
-- ✅ **Try-Catch Exception**: Penanganan error yang proper
-- ✅ **RESTful API**: API endpoints lengkap untuk semua operasi
 
-### Frontend (React + TypeScript)
-- ✅ **Cyberpunk UI/UX**: Desain futuristik dengan tema gelap dan neon
-- ✅ **Login/Signup**: Autentikasi pengguna dengan validasi
-- ✅ **CRUD Operations**: Tambah, Edit, Hapus, Tampilkan mahasiswa
-- ✅ **Real-time Search**: Pencarian dengan perbandingan performa algoritma
-- ✅ **Sorting**: Pengurutan data dengan berbagai algoritma
-- ✅ **Data Export/Import**: Export dan import data JSON
-- ✅ **Responsive Design**: Mendukung semua ukuran layar
-- ✅ **Bahasa Indonesia**: Seluruh antarmuka dalam Bahasa Indonesia
+## 📋 Prasyarat
 
-## 🚀 Instalasi & Menjalankan
+- Python 3.8 atau lebih tinggi
+- pip (Python package manager)
 
-### Prasyarat
-- Python 3.8+
-- Node.js 18+
-- npm atau yarn
+## 🛠️ Instalasi
 
-### 1. Setup Backend
-
+1. Clone repository:
 ```bash
 cd backend
+```
 
-# Buat virtual environment
+2. Buat virtual environment (opsional tapi disarankan):
+```bash
 python -m venv venv
 
-# Aktifkan virtual environment
-# Windows:
+# Windows
 venv\Scripts\activate
-# Linux/Mac:
+
+# Linux/Mac
 source venv/bin/activate
+```
 
-# Install dependencies
+3. Install dependencies:
+```bash
 pip install -r requirements.txt
+```
 
-# Jalankan server Flask
+4. Jalankan server:
+```bash
 python run.py
 ```
 
-Backend akan berjalan di `http://localhost:5000`
-
-### 2. Setup Frontend
-
-```bash
-# Kembali ke root directory
-cd ..
-
-# Install dependencies
-npm install
-
-# Jalankan development server
-npm run dev
-```
-
-Frontend akan berjalan di `http://localhost:5173`
-
-### 3. Akses Aplikasi
-
-Buka browser dan akses: `http://localhost:5173`
-
-**Kredensial Demo:**
-- Username: `admin`
-- Password: `admin123`
+Server akan berjalan di `http://localhost:5000`
 
 ## 📡 API Endpoints
 
 ### Autentikasi
-- `POST /api/auth/login` - Login user
-- `POST /api/auth/signup` - Register user baru
+
+#### Login
+```http
+POST /api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+```
+
+#### Signup
+```http
+POST /api/auth/signup
+Content-Type: application/json
+
+{
+  "username": "newuser",
+  "email": "user@example.com",
+  "password": "password123"
+}
+```
 
 ### Mahasiswa
-- `GET /api/students/` - Get semua mahasiswa
-- `GET /api/students/<nim>` - Get mahasiswa by NIM
-- `POST /api/students/` - Tambah mahasiswa baru
-- `PUT /api/students/<nim>` - Update mahasiswa
-- `DELETE /api/students/<nim>` - Hapus mahasiswa
-- `GET /api/students/search?q=<query>` - Cari mahasiswa
-- `GET /api/students/statistics` - Get statistik
-- `GET /api/students/export` - Export data
-- `POST /api/students/import` - Import data
+
+#### Get All Students
+```http
+GET /api/students/?status=Active&sort_by=nim&sort_algorithm=merge
+```
+
+Query Parameters:
+- `status`: Filter by status (Active/Inactive) - optional
+- `sort_by`: Sort field (nim/name/gpa) - default: nim
+- `sort_algorithm`: Sort algorithm (merge/bubble/selection) - default: merge
+
+#### Get Student by NIM
+```http
+GET /api/students/2023001001
+```
+
+#### Add Student
+```http
+POST /api/students/
+Content-Type: application/json
+
+{
+  "nim": "2023001011",
+  "name": "John Doe",
+  "gpa": 3.75,
+  "status": "Active",
+  "semester": 4
+}
+```
+
+#### Update Student
+```http
+PUT /api/students/2023001001
+Content-Type: application/json
+
+{
+  "name": "Updated Name",
+  "gpa": 3.85,
+  "status": "Active",
+  "semester": 5
+}
+```
+
+#### Delete Student
+```http
+DELETE /api/students/2023001001
+```
+
+#### Search Students
+```http
+GET /api/students/search?q=Ahmad
+```
+
+#### Get Statistics
+```http
+GET /api/students/statistics
+```
+
+#### Export Students
+```http
+GET /api/students/export
+```
+
+#### Import Students
+```http
+POST /api/students/import
+Content-Type: application/json
+
+{
+  "students": [
+    {
+      "nim": "2023001012",
+      "name": "Jane Smith",
+      "gpa": 3.90,
+      "status": "Active",
+      "semester": 6
+    }
+  ]
+}
+```
 
 ### Algoritma
-- `GET /api/algorithms/search?nim=<nim>` - Jalankan semua search algorithms
-- `POST /api/algorithms/sort` - Jalankan sort algorithm
-- `GET /api/algorithms/complexity` - Get info kompleksitas waktu
 
-## 📊 Konsep yang Diimplementasikan
-
-### OOP (Object-Oriented Programming)
-
-#### Python Backend:
-```python
-class Student:
-    def __init__(self, nim, name, gpa, status, semester):
-        self._nim = nim  # Encapsulation
-        self._name = name
-        # ...
-    
-    @property
-    def nim(self):
-        return self._nim  # Getter
-    
-    @nim.setter
-    def nim(self, value):
-        # Validation
-        self._nim = value
-
-class GraduateStudent(Student):  # Inheritance
-    def __init__(self, ...):
-        super().__init__(...)
-        self._research_topic = topic
-    
-    def to_dict(self):  # Method overriding (Polymorphism)
-        data = super().to_dict()
-        data['type'] = 'Graduate'
-        return data
+#### Run Search Algorithms
+```http
+GET /api/algorithms/search?nim=2023001001
 ```
 
-### Algoritma Pencarian
-
-#### Linear Search - O(n)
-```python
-def linear_search(students, key):
-    for student in students:
-        if student.nim == key or key in student.name:
-            return student
-    return None
+Response:
+```json
+{
+  "results": [
+    {
+      "algorithm": "Linear Search",
+      "time_taken": 0.0123,
+      "found": true,
+      "student": { ... }
+    },
+    {
+      "algorithm": "Sequential Search",
+      "time_taken": 0.0087,
+      "found": true,
+      "student": { ... }
+    },
+    {
+      "algorithm": "Binary Search",
+      "time_taken": 0.0012,
+      "found": true,
+      "student": { ... }
+    }
+  ]
+}
 ```
 
-#### Binary Search - O(log n)
-```python
-def binary_search(students, nim):
-    left, right = 0, len(students) - 1
-    while left <= right:
-        mid = (left + right) // 2
-        if students[mid].nim == nim:
-            return students[mid]
-        elif students[mid].nim < nim:
-            left = mid + 1
-        else:
-            right = mid - 1
-    return None
+#### Run Sort Algorithm
+```http
+POST /api/algorithms/sort
+Content-Type: application/json
+
+{
+  "algorithm": "merge",
+  "key": "gpa"
+}
 ```
 
-### Validasi Regex
-
-```python
-def validate_nim(nim):
-    nim_regex = r'^\d{10}$'
-    return bool(re.match(nim_regex, nim))
-
-def validate_email(email):
-    email_regex = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
-    return bool(re.match(email_regex, email))
+#### Get Complexity Info
+```http
+GET /api/algorithms/complexity
 ```
 
-### Penanganan Error (Try-Catch)
+## 📊 Struktur Data
 
-```python
-try:
-    student = Student(nim, name, gpa, status, semester)
-    # Save to file
-    write_students(data_file, students)
-except ValueError as e:
-    return {'success': False, 'message': str(e)}
-except Exception as e:
-    return {'success': False, 'message': f'Error: {str(e)}'}
+### Student Object
+```json
+{
+  "nim": "2023001001",
+  "name": "Ahmad Rizky",
+  "gpa": 3.85,
+  "status": "Active",
+  "semester": 6
+}
 ```
 
-## 📈 Time Complexity
+## 🔒 Validasi
 
-| Algoritma | Best | Average | Worst | Space |
-|-----------|------|---------|-------|-------|
-| Linear Search | O(1) | O(n) | O(n) | O(1) |
-| Binary Search | O(1) | O(log n) | O(log n) | O(1) |
-| Sequential Search | O(1) | O(n) | O(n) | O(1) |
-| Bubble Sort | O(n) | O(n²) | O(n²) | O(1) |
-| Selection Sort | O(n²) | O(n²) | O(n²) | O(1) |
-| Insertion Sort | O(n) | O(n²) | O(n²) | O(1) |
-| Merge Sort | O(n log n) | O(n log n) | O(n log n) | O(n) |
-| Shell Sort | O(n log n) | O(n^1.25) | O(n²) | O(1) |
+### NIM
+- Harus 10 digit angka
+- Contoh valid: `2023001001`
 
-## 🎨 Desain UI/UX
+### Nama
+- Minimal 3 karakter
+- Maksimal 100 karakter
+- Hanya huruf, spasi, titik, tanda hubung, dan apostrof
 
-- **Tema**: Cyberpunk dengan warna neon (cyan, fuchsia, purple)
-- **Font**: Orbitron (headings), Rajdhani (body), Share Tech Mono (code/data)
-- **Efek**: Glowing borders, scanlines, floating animations, glassmorphism
-- **Responsif**: Mendukung mobile, tablet, dan desktop
+### GPA
+- Rentang: 0.00 - 4.00
+- Maksimal 2 desimal
 
-## 📝 Best Practices yang Diterapkan
+### Semester
+- Rentang: 1 - 14
+- Harus bilangan bulat
 
-1. **Kode Modular**: Pemisahan yang jelas antara models, routes, dan utils
-2. **Validasi Input**: Regex-based validation di backend dan frontend
-3. **Error Handling**: Try-catch blocks dengan pesan error yang jelas
-4. **Type Safety**: TypeScript di frontend, type hints di Python
-5. **RESTful API**: API design yang konsisten dan proper
-6. **Documentation**: Komentar yang komprehensif di kode
-7. **Security**: Password validation, CORS configuration
-8. **Performance**: Efficient algorithms, lazy loading
+### Username
+- 3-20 karakter
+- Hanya huruf, angka, dan underscore
 
-## 🔧 Environment Variables
+### Password
+- Minimal 6 karakter
+- Minimal 1 huruf dan 1 angka
 
-### Backend (.env)
+## 📁 Struktur Proyek
+
 ```
-SECRET_KEY=your-secret-key-here
-FLASK_ENV=development
-FLASK_DEBUG=1
+backend/
+├── app/
+│   ├── __init__.py          # Flask app factory
+│   ├── models/
+│   │   └── student.py       # Student model (OOP)
+│   ├── routes/
+│   │   ├── auth.py          # Authentication routes
+│   │   ├── students.py      # Student CRUD routes
+│   │   └── algorithms.py    # Algorithm routes
+│   └── utils/
+│       ├── algorithms.py    # Search & sort algorithms
+│       ├── storage.py       # File I/O operations
+│       └── validation.py    # Input validation (Regex)
+├── instance/
+│   ├── data.json            # Student data storage
+│   └── users.json           # User data storage
+├── requirements.txt
+├── run.py                  # Application entry point
+└── README.md
 ```
 
-### Frontend (.env)
+## 🧪 Pengujian
+
+### Menggunakan cURL
+
+```bash
+# Login
+curl -X POST http://localhost:5000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"username":"admin","password":"admin123"}'
+
+# Get all students
+curl http://localhost:5000/api/students/
+
+# Add student
+curl -X POST http://localhost:5000/api/students/ \
+  -H "Content-Type: application/json" \
+  -d '{"nim":"2023001011","name":"Test User","gpa":3.5,"status":"Active","semester":2}'
+
+# Search algorithms
+curl "http://localhost:5000/api/algorithms/search?nim=2023001001"
 ```
-VITE_API_URL=http://localhost:5000/api
-```
+
+## 📝 Catatan
+
+- Data disimpan dalam format JSON di folder `instance/`
+- Secara default, admin user dibuat dengan username `admin` dan password `admin123`
+- 10 data mahasiswa sample dibuat secara otomatis saat first run
+- CORS diaktifkan untuk memungkinkan akses dari frontend
+
+## 🤝 Kontribusi
+
+1. Fork repository
+2. Buat branch fitur (`git checkout -b feature/AmazingFeature`)
+3. Commit perubahan (`git commit -m 'Add some AmazingFeature'`)
+4. Push ke branch (`git push origin feature/AmazingFeature`)
+5. Buka Pull Request
 
 ## 📄 Lisensi
 
 Hak cipta © 2024 TechNova University
-
-## 👥 Kontak
-
-Email: najwanpratomo07@gmail.com
-
----
-
-**Dibuat dengan ❤️ menggunakan Python Flask, React, TypeScript, dan Tailwind CSS**
